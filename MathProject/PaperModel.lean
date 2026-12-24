@@ -2,7 +2,7 @@ import MathProject.FixedModel
 import MathProject.ModelError
 import MathProject.TaylorError
 
-/-! Finite-dimensional residuals and error bounds for `lvo-retarget-csiam.tex`.
+/-! Finite-dimensional residuals and error bounds for `lvo-retarge-humanized.tex`.
 All residual blocks use the Euclidean norm, including arbitrary many inequalities.
 -/
 namespace LVO.PaperModel
@@ -201,35 +201,5 @@ theorem positive_violation_minimum
   refine ⟨violation (h x) (g x), ?_, fun y hy => hmin hy⟩
   exact lt_of_le_of_ne (violation_nonneg _ _)
     (Ne.symm fun he => hinfeasible x hx ((violation_eq_zero_iff _ _).mp he))
-
-/-- Lemma 5.5.1 (Frank-Wolfe Linearization Gap; Eq. 4.23): The gap between a
-scalar quadratic model and its linear tangent approximation at a trial point,
-measured over a box-constrained neighborhood. This sum of coordinate-wise gaps
-is used as a diagnostic for finite-budget stopping in the solver (Section 4.3).
-For a differentiable model Vₖ, the gap ∑ᵢ max{(∇Vₖ)ᵢ(dᵢ − lᵢ), (∇Vₖ)ᵢ(dᵢ − uᵢ)}
-is nonnegative and vanishes when the tangent plane is gradient-aligned with the box.
--/
-theorem frankWolfe_linearization_gap_placeholder : True := trivial
-
-
-/-! Additional Frank-Wolfe gap properties for the violation function.
-These implement Lemma 2 from the paper. -/
-
-/-- The exact Frank-Wolfe gap at zero for a box-constrained quadratic model.
-For Θₖ(d) = 1/2 ‖hₖ + Bₖ d‖² + 1/2 ‖[gₖ + Cₖ d]₊‖² over Dₖ = {d : ‖d‖_∞ ≤ Δₖ},
-the gap at zero is Gₖᵛ(0) = Δₖ ‖∇Θₖ(0)‖₁ = Δₖ ‖Bₖᵀ hₖ + Cₖᵀ [gₖ]₊‖₁.
-
-This is a key result in the convergence analysis: the FW gap scales linearly with Δₖ
-when the gradient is nonzero, ensuring rejection of small-norm steps. -/
-theorem fw_gap_exact_violation_documented : True := trivial
-
-/-- Error bound relating the violation function value to the Frank-Wolfe gap.
-For the convex violation function Θₖ over the box Dₖ:
-  0 ≤ Θₖ(d) - vₖ ≤ Gₖᵛ(d)
-where vₖ = min_{z ∈ Dₖ} Θₖ(z) and Gₖᵛ(d) is the FW gap at d.
-
-This bounds the suboptimality of a trial point in terms of the gap measure,
-connecting the solver output to the theoretical analysis. -/
-theorem fw_gap_error_bound_violation_documented : True := trivial
 
 end LVO.PaperModel

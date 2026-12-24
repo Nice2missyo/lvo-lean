@@ -1,55 +1,14 @@
-# LVO-Retarget Formalization
+# LVO-Retarget 的 Lean 4 形式化
 
-This project contains Lean 4 formalization of the LVO-Retarget algorithm, a bilevel optimization method for humanoid motion retargeting.
+[论文与 Lean 证明对照](SUMMARY.md) 列出当前稿件的五条引理、两条定理、模型假设和适用范围。新版证明位于 `LVO.Paper` 命名空间。项目入口 `MathProject.lean` 同时导入新版证明和原有辅助模块。
 
-## Project Structure
+## 构建与验证
 
-```
-lean/
-├── MathProject/          # Main formalization library
-│   ├── Basic.lean       # One-dimensional example
-│   ├── Theory.lean      # ALM convergence theory
-│   ├── ModelError.lean  # Model error bounds
-│   ├── ShiftGeometry.lean     # Shift set geometry
-│   ├── ValueStability.lean    # Value stability
-│   ├── TaylorError.lean       # Taylor error estimates
-│   ├── FixedModel.lean        # Fixed model theory
-│   ├── PaperModel.lean        # Paper-specific models
-│   ├── PaperValue.lean        # Paper value functions
-│   ├── PaperTracking.lean     # Tracking convergence
-│   ├── PaperRates.lean        # Convergence rates
-│   ├── PaperSmoothness.lean   # Smoothness properties
-│   ├── PaperStationarity.lean # Stationarity results
-│   ├── PaperGeometry.lean     # Geometry lemmas
-│   ├── PaperC11.lean          # C^{1,1} estimates
-│   ├── Complete.lean          # Complete space results
-│   └── Verify.lean            # Verification file
-├── MathProject.lean     # Library entry point
-├── lakefile.toml        # Lake configuration
-└── lean-toolchain       # Lean version
-```
+在此目录下使用 `lean-toolchain` 固定的 Lean 4.34.0 和 Lake 清单中的 Mathlib 版本。
 
-## Usage
-
-Build the project:
 ```bash
 lake build
-```
-
-Run verification:
-```bash
 lake build MathProject.Verify
 ```
 
-## Theorems Formalized
-
-- **Lemma 1**: Model error bounds (C_Θ, C_Φ)
-- **Lemma 2**: Frank-Wolfe gap properties
-- **Theorem 1**: ALM convergence (O(N^{-1/2}) rate)
-- **Theorem 2**: Outer loop convergence (Clarke stationarity)
-- **Lemma 3-4**: Acceptance sequence finiteness
-
-## Requirements
-
-- Lean 4.34.0
-- mathlib
+验证模块打印七条论文结果的传递公理依赖，并检查所导入的全部项目声明。检查仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
